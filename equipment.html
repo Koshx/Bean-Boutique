@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipment | Bean Boutique</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="Fontawesome/css/all.min.css">
+
+
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="navbar-container">
+                <a href="index.html" class="navbar-logo">
+                    <img src="images/BBLogo.png" alt="Bean Boutique" class="logo-img">
+                    <span class="logo-text">Bean Boutique</span>
+                </a>
+                <button class="navbar-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+                <ul class="navbar-menu">
+                    <li><a href="index.html">Menu</a></li>
+                    <li><a href="coffee.html">Coffee</a></li>
+                    <li><a href="equipment.html" class="active">Equipment</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="offer.html">Offers</a></li>
+                    <li><a class="cart-link" href="cart.html">Basket <span class="cart-count">0</span></a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <main id="main-content">
+        <section class="page-hero">
+            <div class="container">
+                <div class="breadcrumbs"><a href="index.html">Home</a> / Equipment</div>
+                <h1>Brew with purpose, not guesswork.</h1>
+                <p>A focused collection of durable brewing tools, each chosen by our baristas and supplied with
+                    straightforward usage tips.</p>
+            </div>
+        </section>
+        <section class="section">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <h2 class="equiph2">Equipment we use ourselves</h2>
+                    </div>
+                    <p>Search by method, feature or product name. Every item can be saved in your basket for a future
+                        purchase.</p>
+                </div>
+                <div class="toolbar">
+                    <div class="filters"><button class="filter-btn" type="button" data-filter="all">All
+                            equipment</button><button class="filter-btn" type="button"
+                            data-filter=".manual">Manual</button><button class="filter-btn" type="button"
+                            data-filter=".espresso">Espresso</button><button class="filter-btn" type="button"
+                            data-filter=".accessory">Accessories</button></div>
+                    <label class="search-wrap"><span class="search-icon">⌕</span>
+                        <span class="skip-link">Search equipment</span>
+                        <input id="searchtool" type="search" data-product-search placeholder="Search equipment...">
+                    </label>
+                </div>
+                <div class="product-grid" data-catalogue>
+                    <article class="product-card mix manual">
+                        <div class="product-img"><img src="images/cookie.jpg" alt="manualpress"><span class="product-tag">Beginner friendly</span>
+                        </div>
+                        <div class="product-body">
+                            <h3>Precision French Press</h3>
+                            <p>Heat-safe borosilicate glass, fine mesh plunger and a 750 ml capacity for rich, full-bodied coffee.</p>
+                        </div>
+                        <div class="product-meta"><span><span class="pill">Use: 60g/L</span class="pill">Brew: 4min</span></div>
+                        <div class="product-action"><span class="price">$34.00</span><button class="btn btn-small" type="button" data-add-to-cart="precision-press">Add to basket</button></div>
+                    </article>
+                </div>
+
+
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-intro">
+                    <a href="index.html" class="logo"><span class="logo-mark"><img src="images/BBLogo.png"
+                                alt="Bean Boutique" class="logo-img"></span>Bean Boutique</a>
+                    <p>Coffee with a sense of place, roasted and shared in our neighbourhood.</p>
+                </div>
+                <div class="footer-links">
+                    <h2>Explore</h2>
+                    <ul>
+                        <li><a href="coffee.html">Coffee</a></li>
+                        <li><a href="equipment.html">Equipment</a></li>
+                        <li><a href="events.html">Events</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h2>Information</h2>
+                    <ul>
+                        <li><a href="offer.html">Subscriptions</a></li>
+                        <li><a href="index.html#story">Our story</a></li>
+                        <li><a href="mailto:nyanwai@gmail.com">Contact us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h2>Follow us</h2>
+                    <div class="socials"><a href="https://www.facebook.com" aria-label="Facebook"><i
+                                class="fab fa-facebook-square fa-lg" style="color: rgb(255, 255, 255);"></i></a>
+                        <a href="https://www.instagram.com" aria-label="Instagram"><i class="fab fa-instagram fa-lg"
+                                style="color: rgb(255, 255, 255);"></i></a>
+                        <a href="https://www.tiktok.com" aria-label="TikTok"><i class="fab fa-tiktok fa-lg"
+                                style="color: rgb(255, 255, 255);"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Bean Boutique.</p>
+            </div>
+        </div>
+
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
