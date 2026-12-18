@@ -875,6 +875,7 @@ a {
     position: absolute;
     top: .8rem;
     left: .8rem;
+    z-index: 3;
     padding: .35rem .6rem;
     border-radius: 999px;
     background: #fff;
@@ -889,6 +890,97 @@ a {
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+.product-gallery-track {
+    display: flex;
+    height: 100%;
+    transition: transform .35s ease;
+}
+
+.product-gallery-slide {
+    flex: 0 0 100%;
+    height: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+}
+
+.product-gallery-slide img {
+    pointer-events: none;
+}
+
+.gallery-nav {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    display: grid;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    place-items: center;
+    border: none;
+    border-radius: 0;
+    background: #fff;
+    color: #332c22;
+    font-size: 24px;
+    line-height: 1;
+    opacity: 50%;
+    transform: translateY(-50%);
+    transition: .5s ease;
+    cursor: pointer;
+}
+
+.gallery-nav:hover {
+    background: #563426;
+    color: #fff;
+}
+
+.gallery-prev {
+    left: .65rem;
+}
+
+.gallery-next {
+    right: .65rem;
+}
+
+.gallery-dots {
+    position: absolute;
+    bottom: .75rem;
+    left: 50%;
+    z-index: 2;
+    display: flex;
+    gap: .4rem;
+    transform: translateX(-50%);
+}
+
+.gallery-dot {
+    width: .6rem;
+    height: .6rem;
+    padding: 0;
+    border: 1px solid #8e3d28;
+    border-radius: 50%;
+    background: #ffffff80;
+    cursor: pointer;
+}
+
+.gallery-dot[aria-current="true"] {
+    background: #d6a957;
+}
+
+.gallery-nav:focus-visible,
+.gallery-dot:focus-visible,
+.product-gallery-slide:focus-visible {
+    outline: 3px solid #d6a957;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .product-gallery-track {
+        transition: none;
+    }
 }
 
 .product-body {
@@ -946,6 +1038,106 @@ a {
     font-size: .8rem;
     white-space: nowrap;
     border-color: #73665e;
+}
+
+.lightbox {
+    width: auto;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+}
+
+.lightbox[open] {
+    display: grid;
+    place-items: center;
+}
+
+.lightbox::backdrop {
+    background: rgb(0 0 0 / .85);
+}
+
+.lightbox-figure {
+    display: grid;
+    gap: .75rem;
+    margin: 0;
+}
+
+.lightbox-image {
+    display: block;
+    width: auto;
+    max-width: min(90vw, 1000px);
+    max-height: 80vh;
+    border-radius: 12px;
+    object-fit: contain;
+}
+
+.lightbox-caption {
+    margin: 0;
+    color: #fff;
+    text-align: center;
+}
+
+.lightbox-close,
+.lightbox-nav {
+    position: fixed;
+    z-index: 1;
+    display: grid;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: #281a14;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.lightbox-close {
+    top: 1rem;
+    right: 1rem;
+}
+
+.lightbox-nav {
+    top: 50%;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 0;
+    background: #fff;
+    color: #332c22;
+    font-size: 24px;
+    opacity: 50%;
+    transform: translateY(-50%);
+    transition: .5s ease;
+}
+
+.lightbox-nav:hover {
+    background: #563426;
+    color: #fff;
+}
+
+.lightbox-prev {
+    left: 1rem;
+}
+
+.lightbox-next {
+    right: 1rem;
+}
+
+.lightbox-close:focus-visible,
+.lightbox-nav:focus-visible {
+    outline: 3px solid #d6a957;
+    outline-offset: 3px;
+}
+
+body.lightbox-open {
+    overflow: hidden;
 }
 
 @media (max-width: 900px) {
