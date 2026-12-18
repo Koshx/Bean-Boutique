@@ -1,3 +1,5 @@
+/* Fonts */
+
 @font-face {
     font-family: "DM Sans";
     font-style: normal;
@@ -22,9 +24,13 @@
     src: url("fonts/MaterialSymbolsRounded.woff2") format("woff2");
 }
 
+/* Base styles */
+
 * {
     box-sizing: border-box;
 }
+
+/* Icons */
 
 .material-symbols-rounded {
     font-family: 'Material Symbols Rounded';
@@ -40,6 +46,8 @@
     direction: ltr;
     font-variation-settings: 'Fill' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
 }
+
+/* Typography */
 
 body {
     max-width: 100%;
@@ -77,6 +85,8 @@ h3 {
 h1 {
     font-size: 1.35rem;
 }
+
+/* Header and navigation */
 
 header {
     position: sticky;
@@ -215,6 +225,8 @@ p {
     font-size: 1rem;
 }
 
+/* Breadcrumbs */
+
 .breadcrumbs,
 a {
     color: #73665e;
@@ -230,11 +242,15 @@ a {
     color: #b95c3e;
 }
 
+/* Equipment grid */
+
 .prodcut-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 1.4rem;
 }
+
+/* Page hero */
 
 .page-hero {
     position: relative;
@@ -256,11 +272,15 @@ a {
     font-size: 1.08rem;
 }
 
+/* Shared layout */
+
 .container {
     width: calc(100% - 2rem);
     max-width: 1160px;
     margin-inline: auto;
 }
+
+/* Homepage slider */
 
 .slider-container {
     position: relative;
@@ -440,6 +460,8 @@ a {
 
 }
 
+/* Marquee */
+
 .marquee {
     overflow: hidden;
     padding: 1rem 0;
@@ -468,6 +490,8 @@ a {
 
 }
 
+/* Shared section styles */
+
 .section {
     padding: clamp(4rem, 8vw, 7.5rem) 0;
     background: #f8f1e7;
@@ -490,6 +514,8 @@ a {
     max-width: 450px;
     color: #73665e;
 }
+
+/* Story section */
 
 .story-grid {
     display: grid;
@@ -549,6 +575,8 @@ a {
     color: #73665e;
     font-size: .85rem;
 }
+
+/* Feature cards */
 
 .feature-grid {
     display: grid;
@@ -610,12 +638,16 @@ a {
 }
 
 
+/* Shared section headings */
+
 .section h3 {
     color: #281a14;
     font-family: "Fraunces", Georgia, serif;
     font-weight: 700;
     line-height: 1.15;
 }
+
+/* Visit section */
 
 .visit {
     background: #563426;
@@ -664,6 +696,8 @@ a {
     object-fit: cover;
     border-radius: 18px;
 }
+
+/* Equipment toolbar, filters, and search */
 
 .toolbar {
     display: flex;
@@ -741,6 +775,8 @@ a {
     color: #fff;
 }
 
+/* Buttons */
+
 .btn {
     display: inline-flex;
     align-items: center;
@@ -763,6 +799,8 @@ a {
     box-shadow: 0 8px 24px #8e3d2838;
     transition: 0.5s ease;
 }
+
+/* Footer */
 
 .site-footer {
     padding: 4.5rem 0 1.5rem;
@@ -844,9 +882,13 @@ a {
     margin: 0;
 }
 
+/* Equipment heading */
+
 .section h2.equiph2 {
     color: #000;
 }
+
+/* Equipment product grid and cards */
 
 .product-grid {
     display: grid;
@@ -891,6 +933,8 @@ a {
     height: 100%;
     object-fit: cover;
 }
+
+/* Equipment image gallery */
 
 .product-gallery-track {
     display: flex;
@@ -977,6 +1021,8 @@ a {
     outline-offset: 2px;
 }
 
+/* Reduced motion */
+
 @media (prefers-reduced-motion: reduce) {
     .product-gallery-track {
         transition: none;
@@ -1039,6 +1085,8 @@ a {
     white-space: nowrap;
     border-color: #73665e;
 }
+
+/* Product image lightbox */
 
 .lightbox {
     width: auto;
@@ -1139,6 +1187,8 @@ a {
 body.lightbox-open {
     overflow: hidden;
 }
+
+/* Responsive: tablets and small screens */
 
 @media (max-width: 900px) {
     .navbar {
@@ -1256,6 +1306,8 @@ body.lightbox-open {
     }
 
 }
+
+/* Responsive: phones */
 
 @media (max-width: 480px) {
     .product-grid {
