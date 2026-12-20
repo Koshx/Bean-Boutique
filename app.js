@@ -197,3 +197,39 @@ if (catalogue && filterButtons.length && productSearch) {
     productSearch.addEventListener('input', updateProducts);
     updateProducts();
 }
+
+const cartCountElements = document.querySelectorAll('.cart-count');
+const cartStorageKey = 'bean-boutique-basket-count';
+let basketCount = 0;
+
+try {
+    const savedCount = Number.parseInt(localStorage.getItem(cartStorageKey) || '0', 10);
+    if (Number.isInteger(savedCount) && savedCount >= 0) {
+        basketCount = savedCount;
+    }
+} catch (error) {
+    basketCount = 0;
+}
+
+const updateBasketCount = () => {
+    cartCountElements.forEach((element) => {
+        element.textContent = String(basketCount);
+        element.setAttribute('aria-live', 'polite');
+    });
+};
+
+updateBasketCount();
+
+document.addEventListener('click', (event) => {
+    const addButton = event.target.closest('[data-add-to-cart]');
+    if (!addButton) return;
+
+    basketCount += 1;
+    updateBasketCount();
+
+    try {
+        localStorage.setItem(cartStorageKey, String(basketCount));
+    } catch (error) {
+        // The count still updates for the current page if storage is unavailable.
+    }
+});
