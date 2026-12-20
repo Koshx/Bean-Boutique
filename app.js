@@ -147,3 +147,53 @@ if (productGalleries.length && lightbox) {
         }
     });
 }
+
+const catalogue = document.querySelector('[data-catalogue]');
+const filterButtons = document.querySelectorAll('[data-filter]');
+const productSearch = document.querySelector('[data-product-search]');
+const noProductsMessage = document.querySelector('[data-no-products]');
+
+if (catalogue && filterButtons.length && productSearch) {
+    const products = Array.from(catalogue.querySelectorAll('.product-card'));
+    let activeFilter = 'all';
+
+    const updateProducts = () => {
+        const query = productSearch.value.trim().toLowerCase();
+        const category = activeFilter.startsWith('.') ? activeFilter.slice(1) : '';
+        let visibleCount = 0;
+
+        products.forEach((product) => {
+            const matchesCategory = !category || product.classList.contains(category);
+            const matchesSearch = !query || product.textContent.toLowerCase().includes(query);
+            const isVisible = matchesCategory && matchesSearch;
+
+            product.hidden = !isVisible;
+            if (isVisible) visibleCount += 1;
+        });
+
+        if (noProductsMessage) {
+            noProductsMessage.hidden = visibleCount !== 0;
+        }
+    };
+
+    filterButtons.forEach((button) => {
+        const isDefault = button.dataset.filter === 'all';
+        button.classList.toggle('mixitup-control-active', isDefault);
+        button.setAttribute('aria-pressed', String(isDefault));
+
+        button.addEventListener('click', () => {
+            activeFilter = button.dataset.filter;
+
+            filterButtons.forEach((filterButton) => {
+                const isSelected = filterButton === button;
+                filterButton.classList.toggle('mixitup-control-active', isSelected);
+                filterButton.setAttribute('aria-pressed', String(isSelected));
+            });
+
+            updateProducts();
+        });
+    });
+
+    productSearch.addEventListener('input', updateProducts);
+    updateProducts();
+}

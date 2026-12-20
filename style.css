@@ -906,6 +906,23 @@ a {
     background: #fff;
 }
 
+.product-card[hidden] {
+    display: none;
+}
+
+.no-products {
+    margin: 0;
+    padding: 2rem;
+    border: 1px dashed #ded0c0;
+    border-radius: 18px;
+    color: #73665e;
+    text-align: center;
+}
+
+.no-products[hidden] {
+    display: none;
+}
+
 .product-img {
     position: relative;
     aspect-ratio: 4 / 3;
