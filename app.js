@@ -360,7 +360,7 @@ document.addEventListener('click', (event) => {
         const priceText = productCard.querySelector('.price')?.textContent || '0';
         const parsedPrice = Number.parseFloat(priceText.replace(/[^0-9.]/g, ''));
         const price = Number.isFinite(parsedPrice) ? parsedPrice : 0;
-        const image = productCard.querySelector('.product-gallery-slide img')?.getAttribute('src') || '';
+        const image = productCard.querySelector('.product-gallery-slide img, .product-img img')?.getAttribute('src') || '';
         const existingItem = cartItems.find((item) => item.id === id);
 
         if (existingItem) {
