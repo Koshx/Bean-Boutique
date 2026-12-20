@@ -33,7 +33,63 @@
             </div>
         </nav>
     </header>
-    
+
+    <main id="main-content" data-cart-page>
+        <section class="page-hero">
+            <div class="container">
+                <h1>Your basket is empty. </h1>
+                <p>Check brewing tools and quantities before checkout.</p>
+            </div>
+        </section>
+
+        <section class="section cart-section">
+            <div class="container">
+                <div data-cart-empty>
+                    <h2>Need a little inspiration?</h2>
+                    <p>Explore our coffee, brewing equipment, and workshops to find your next favourite thing.</p>
+                    <div class="feature-grid cart-suggestions">
+                        <a class="feature-card" href="coffee.html">
+                            <img src="images/Beans.jpg" alt="Coffee beans">
+                            <div class="feature-copy">
+                                <h3>Choose your coffee</h3>
+                                <p>Explore our current coffee collection.</p>
+                            </div>
+                        </a>
+                        <a class="feature-card" href="equipment.html">
+                            <img src="images/equip.jpg" alt="Brewing equipment">
+                            <div class="feature-copy">
+                                <h3>Build your brew bar</h3>
+                                <p>Find tools for better coffee at home.</p>
+                            </div>
+                        </a>
+                        <a class="feature-card" href="events.html">
+                            <img src="images/cheer.jpg" alt="Coffee workshop">
+                            <div class="feature-copy">
+                                <h3>Learn together</h3>
+                                <p>Join a tasting, class, or roaster event.</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div data-cart-content hidden>
+                    <div class="cart-layout">
+                        <div class="cart-items" data-cart-items></div>
+                        <aside class="cart-summary" aria-label="Basket summary">
+                            <h2>Order summary</h2>
+                            <div class="cart-summary-row">
+                                <span>Subtotal</span>
+                                <strong data-cart-subtotal>$0.00</strong>
+                            </div>
+                            <p>Shipping and taxes are calculated at checkout.</p>
+                            <a class="btn" href="equipment.html">Continue shopping</a>
+                        </aside>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
     <footer class="site-footer">
         <div class="container">
             <div class="footer-grid">

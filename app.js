@@ -198,38 +198,197 @@ if (catalogue && filterButtons.length && productSearch) {
     updateProducts();
 }
 
+const cartStorageKey = 'bean-boutique-cart-items';
 const cartCountElements = document.querySelectorAll('.cart-count');
-const cartStorageKey = 'bean-boutique-basket-count';
-let basketCount = 0;
+let cartItems = loadCartItems();
 
-try {
-    const savedCount = Number.parseInt(localStorage.getItem(cartStorageKey) || '0', 10);
-    if (Number.isInteger(savedCount) && savedCount >= 0) {
-        basketCount = savedCount;
+function loadCartItems() {
+    try {
+        const savedItems = JSON.parse(localStorage.getItem(cartStorageKey) || '[]');
+        if (!Array.isArray(savedItems)) return [];
+
+        return savedItems
+            .filter((item) => (
+                item &&
+                typeof item.id === 'string' &&
+                typeof item.name === 'string' &&
+                Number.isFinite(item.price) &&
+                Number.isInteger(item.quantity) &&
+                item.quantity > 0
+            ))
+            .map((item) => ({
+                id: item.id,
+                name: item.name,
+                price: item.price,
+                quantity: item.quantity,
+                image: typeof item.image === 'string' ? item.image : ''
+            }));
+    } catch (error) {
+        return [];
     }
-} catch (error) {
-    basketCount = 0;
 }
 
-const updateBasketCount = () => {
+function formatCurrency(value) {
+    return `$${value.toFixed(2)}`;
+}
+
+function updateBasketCount() {
+    const itemCount = cartItems.reduce((total, item) => total + item.quantity, 0);
+
     cartCountElements.forEach((element) => {
-        element.textContent = String(basketCount);
+        element.textContent = String(itemCount);
         element.setAttribute('aria-live', 'polite');
     });
-};
+}
+
+function saveCart() {
+    try {
+        localStorage.setItem(cartStorageKey, JSON.stringify(cartItems));
+    } catch (error) {
+        // The cart still works for the current page if storage is unavailable.
+    }
+
+    updateBasketCount();
+    renderCartPage();
+}
+
+function createCartItemElement(item) {
+    const article = document.createElement('article');
+    article.className = 'cart-item';
+
+    const image = document.createElement('img');
+    image.className = 'cart-item-image';
+    image.src = item.image;
+    image.alt = '';
+
+    const info = document.createElement('div');
+    info.className = 'cart-item-info';
+
+    const title = document.createElement('h3');
+    title.textContent = item.name;
+
+    const unitPrice = document.createElement('p');
+    unitPrice.className = 'cart-item-unit';
+    unitPrice.textContent = `${formatCurrency(item.price)} each`;
+
+    const controls = document.createElement('div');
+    controls.className = 'cart-item-controls';
+
+    const quantityControl = document.createElement('div');
+    quantityControl.className = 'quantity-control';
+    quantityControl.setAttribute('role', 'group');
+    quantityControl.setAttribute('aria-label', `Quantity for ${item.name}`);
+
+    const decreaseButton = document.createElement('button');
+    decreaseButton.className = 'quantity-button';
+    decreaseButton.type = 'button';
+    decreaseButton.dataset.cartAction = 'decrease';
+    decreaseButton.dataset.cartId = item.id;
+    decreaseButton.setAttribute('aria-label', `Decrease ${item.name} quantity`);
+    decreaseButton.textContent = '−';
+
+    const quantityValue = document.createElement('span');
+    quantityValue.className = 'quantity-value';
+    quantityValue.textContent = String(item.quantity);
+
+    const increaseButton = document.createElement('button');
+    increaseButton.className = 'quantity-button';
+    increaseButton.type = 'button';
+    increaseButton.dataset.cartAction = 'increase';
+    increaseButton.dataset.cartId = item.id;
+    increaseButton.setAttribute('aria-label', `Increase ${item.name} quantity`);
+    increaseButton.textContent = '+';
+
+    const removeButton = document.createElement('button');
+    removeButton.className = 'cart-remove';
+    removeButton.type = 'button';
+    removeButton.dataset.cartAction = 'remove';
+    removeButton.dataset.cartId = item.id;
+    removeButton.setAttribute('aria-label', `Remove ${item.name} from basket`);
+    removeButton.textContent = 'Remove';
+
+    quantityControl.append(decreaseButton, quantityValue, increaseButton);
+    controls.append(quantityControl, removeButton);
+    info.append(title, unitPrice, controls);
+
+    const total = document.createElement('p');
+    total.className = 'cart-item-total';
+    total.textContent = formatCurrency(item.price * item.quantity);
+
+    article.append(image, info, total);
+    return article;
+}
+
+function renderCartPage() {
+    const cartPage = document.querySelector('[data-cart-page]');
+    if (!cartPage) return;
+
+    const emptyState = cartPage.querySelector('[data-cart-empty]');
+    const cartContent = cartPage.querySelector('[data-cart-content]');
+    const cartItemsContainer = cartPage.querySelector('[data-cart-items]');
+    const subtotalElement = cartPage.querySelector('[data-cart-subtotal]');
+    const hasItems = cartItems.length > 0;
+
+    emptyState.hidden = hasItems;
+    cartContent.hidden = !hasItems;
+
+    if (!hasItems) {
+        cartItemsContainer.replaceChildren();
+        subtotalElement.textContent = formatCurrency(0);
+        return;
+    }
+
+    cartItemsContainer.replaceChildren(...cartItems.map(createCartItemElement));
+    const subtotal = cartItems.reduce((total, item) => total + item.price * item.quantity, 0);
+    subtotalElement.textContent = formatCurrency(subtotal);
+}
 
 updateBasketCount();
+renderCartPage();
 
 document.addEventListener('click', (event) => {
     const addButton = event.target.closest('[data-add-to-cart]');
-    if (!addButton) return;
 
-    basketCount += 1;
-    updateBasketCount();
+    if (addButton) {
+        const productCard = addButton.closest('.product-card');
+        if (!productCard) return;
 
-    try {
-        localStorage.setItem(cartStorageKey, String(basketCount));
-    } catch (error) {
-        // The count still updates for the current page if storage is unavailable.
+        const name = productCard.querySelector('.product-body h3')?.textContent.trim();
+        if (!name) return;
+
+        const id = addButton.dataset.addToCart;
+        const priceText = productCard.querySelector('.price')?.textContent || '0';
+        const parsedPrice = Number.parseFloat(priceText.replace(/[^0-9.]/g, ''));
+        const price = Number.isFinite(parsedPrice) ? parsedPrice : 0;
+        const image = productCard.querySelector('.product-gallery-slide img')?.getAttribute('src') || '';
+        const existingItem = cartItems.find((item) => item.id === id);
+
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            cartItems.push({ id, name, price, image, quantity: 1 });
+        }
+
+        saveCart();
+        return;
     }
+
+    const cartAction = event.target.closest('[data-cart-action]');
+    if (!cartAction) return;
+
+    const item = cartItems.find((cartItem) => cartItem.id === cartAction.dataset.cartId);
+    if (!item) return;
+
+    if (cartAction.dataset.cartAction === 'increase') {
+        item.quantity += 1;
+    } else if (cartAction.dataset.cartAction === 'decrease') {
+        item.quantity -= 1;
+        if (item.quantity <= 0) {
+            cartItems = cartItems.filter((cartItem) => cartItem.id !== item.id);
+        }
+    } else if (cartAction.dataset.cartAction === 'remove') {
+        cartItems = cartItems.filter((cartItem) => cartItem.id !== item.id);
+    }
+
+    saveCart();
 });
