@@ -221,7 +221,9 @@ function loadCartItems() {
                 name: item.name,
                 price: item.price,
                 quantity: item.quantity,
-                image: typeof item.image === 'string' ? item.image : ''
+                image: typeof item.image === 'string'
+                    ? item.image.replace(/^images\//, 'assets/images/')
+                    : ''
             }));
     } catch (error) {
         return [];
