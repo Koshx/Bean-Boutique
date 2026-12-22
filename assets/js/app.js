@@ -394,3 +394,28 @@ document.addEventListener('click', (event) => {
 
     saveCart();
 });
+
+const backToTopButton = document.createElement('button');
+backToTopButton.className = 'back-to-top';
+backToTopButton.type = 'button';
+backToTopButton.setAttribute('aria-label', 'Back to top');
+backToTopButton.innerHTML = '<span class="material-symbols-rounded" aria-hidden="true">arrow_upward</span>';
+document.body.appendChild(backToTopButton);
+
+const updateBackToTop = () => {
+    const scrollableDistance = document.documentElement.scrollHeight - window.innerHeight;
+    const isPastHalfway = scrollableDistance > 0 && window.scrollY >= scrollableDistance / 2;
+    backToTopButton.classList.toggle('is-visible', isPastHalfway);
+};
+
+backToTopButton.addEventListener('click', () => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({
+        top: 0,
+        behavior: reduceMotion ? 'auto' : 'smooth'
+    });
+});
+
+window.addEventListener('scroll', updateBackToTop, { passive: true });
+window.addEventListener('resize', updateBackToTop);
+updateBackToTop();

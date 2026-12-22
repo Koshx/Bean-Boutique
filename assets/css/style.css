@@ -1365,6 +1365,60 @@ body.lightbox-open {
     }
 }
 
+/* Back to top */
+
+.back-to-top {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 1000;
+    display: grid;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    place-items: center;
+    border: 1px solid #ded0c0;
+    border-radius: 8px;
+    background: #fff;
+    color: #332c22;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity .25s ease, transform .25s ease, visibility .25s;
+    pointer-events: none;
+    cursor: pointer;
+}
+
+.back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.back-to-top:hover {
+    background: #563426;
+    color: #fff;
+}
+
+.back-to-top:focus-visible {
+    outline: 3px solid #d6a957;
+    outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+    .back-to-top {
+        right: 1rem;
+        bottom: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .back-to-top {
+        transition: none;
+    }
+}
+
 /* Responsive: tablets and small screens */
 
 @media (max-width: 900px) {
