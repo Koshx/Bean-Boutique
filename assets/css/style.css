@@ -1419,6 +1419,83 @@ body.lightbox-open {
     }
 }
 
+/* Privacy policy */
+
+.policy-section {
+    background: #fffaf3;
+}
+
+.policy-container {
+    max-width: 900px;
+}
+
+.policy-container .breadcrumbs {
+    margin-bottom: 2rem;
+}
+
+.policy-content {
+    color: #281a14;
+    font-size: 1rem;
+    line-height: 1.75;
+    overflow-wrap: break-word;
+}
+
+.policy-content h1 {
+    margin: 0 0 .5rem;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.08;
+}
+
+.policy-content h2 {
+    margin: 0 0 .75rem;
+    font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+    line-height: 1.3;
+}
+
+.policy-content h3 {
+    margin: 0 0 .5rem;
+    font-size: 1.2rem;
+    line-height: 1.4;
+}
+
+.policy-content > div {
+    margin-bottom: 1rem;
+}
+
+.policy-content > div:empty {
+    display: none;
+}
+
+.policy-content p {
+    margin-bottom: 1rem;
+}
+
+.policy-content ul,
+.policy-content ol {
+    margin: 0 0 1.25rem;
+    padding-left: 1.5rem;
+}
+
+.policy-content li {
+    margin-bottom: .5rem;
+}
+
+.policy-content a {
+    color: #b95c3e;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.policy-content a:hover {
+    color: #8e3d28;
+}
+
+@media (max-width: 480px) {
+    .policy-content {
+        font-size: .95rem;
+    }
+}
+
 /* Responsive: tablets and small screens */
 
 @media (max-width: 900px) {
